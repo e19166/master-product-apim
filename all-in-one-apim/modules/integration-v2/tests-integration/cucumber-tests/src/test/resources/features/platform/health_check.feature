@@ -24,8 +24,8 @@ Feature: Platform Health Check
     Given The system is ready
     When I call the health check endpoint until key "tm.health.status" becomes "UP" within 120 seconds
     Then The response status code should be 200
-    And the health check response key "tm.throttle.receiver.endpoint.9611.status" should have value "UP"
-    And the health check response key "tm.throttle.receiver.endpoint.9611.auth.status" should have value "UP"
-    And the health check response key "tm.message.broker.endpoint.5672.status" should have value "UP"
+    And the health check response key "tm.throttle.receiver.endpoint.receiver.status" should have value "UP"
+    And the health check response key "tm.throttle.receiver.endpoint.receiver.auth.status" should have value "UP"
+    And the health check response key "tm.message.broker.endpoint.amqp.status" should have value "UP"
     And the health check response should contain no key matching "error.code"
     And the health check response should contain no key matching "error.message"

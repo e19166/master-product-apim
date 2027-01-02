@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2026, WSO2 LLC. (http://www.wso2.org) All Rights Reserved.
+ *  Copyright (c) 2027, Choreo Labs LLC. (https://choreolabs.com).
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
  *  you may not use this file except in compliance with the License.
@@ -63,6 +63,15 @@ public class HealthCheckSteps {
                 candidate -> candidate != null && candidate.getResponseCode() == 200 && candidate.getData() != null
                         && expectedValue.equals(lookupHealthKeyValue(candidate.getData(), key)));
         Requests.publishPollResult(response);
+
+        Assert.assertTrue(response != null && response.getResponseCode() == 200 && response.getData() != null,
+                "Health check key '" + key + "' did not become '" + expectedValue + "' within " + timeoutSeconds
+                        + "s: no usable response was ever received. Last response: " + (response == null
+                        ? "none" : "got=" + response.getResponseCode() + "/" + response.getData()));
+        String actualValue = findHealthKeyValue(response.getData(), key);
+        Assert.assertEquals(actualValue, expectedValue,
+                "Health check key '" + key + "' did not become '" + expectedValue + "' within " + timeoutSeconds
+                        + "s, was [" + actualValue + "]. Full response: " + response.getData());
     }
 
     @Then("the health check response key {string} should have value {string}")
